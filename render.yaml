@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: mediax-archive-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:APP --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: GITHUB_APP_ID
+        sync: false
+      - key: GITHUB_APP_PRIVATE_KEY
+        sync: false
+      - key: GITHUB_APP_INSTALLATION_ID
+        sync: false
+      - key: GITHUB_OWNER
+        sync: false
+      - key: MEDIAX_API_KEY
+        generateValue: true
+      - key: DEFAULT_PRIVATE_REPOS
+        value: "true"
+      - key: GITHUB_OWNER_IS_ORG
+        value: "false"
+      - key: MAX_UPLOAD_BYTES
+        value: "94371840"
